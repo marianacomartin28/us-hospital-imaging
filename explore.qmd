@@ -7,9 +7,9 @@ execute:
   message: false
 ---
 
-## Explore the reported measures
+## Explore hospital imaging scores
 
-These interactive charts use the CMS reporting period **July 1, 2024–June 30, 2025**. Each record is a hospital's reported percentage for one measure. Select or hide measures in the legend, and hover over marks for details.
+These interactive charts show hospital-reported percentages for **July 2024–June 2025**. Choose measures in the chart menu, or hover over a chart for details.
 
 ```{r}
 library(tidyverse)
@@ -39,7 +39,7 @@ plot_ly() |>
     x = ~Score,
     name = "OP-10: Abdomen CT",
     xbins = list(size = 1.5),
-    marker = list(color = "#167d8d"),
+    marker = list(color = "#14B8A6"),
     opacity = 0.65
   ) |>
   add_histogram(
@@ -47,13 +47,16 @@ plot_ly() |>
     x = ~Score,
     name = "OP-39: Breast screening",
     xbins = list(size = 1.5),
-    marker = list(color = "#d87850"),
+    marker = list(color = "#EC4899"),
     opacity = 0.65
   ) |>
   layout(
     title = "Distribution of Hospital-Reported Percentages",
-    xaxis = list(title = "Reported measure percentage (%)"),
-    yaxis = list(title = "Number of hospitals"),
+    paper_bgcolor = "rgba(0,0,0,0)",
+    plot_bgcolor = "rgba(0,0,0,0)",
+    font = list(color = "#334155"),
+    xaxis = list(title = "Reported measure percentage (%)", gridcolor = "#E2E8F0"),
+    yaxis = list(title = "Number of hospitals", gridcolor = "#E2E8F0"),
     barmode = "overlay",
     updatemenus = list(
       list(
@@ -83,9 +86,9 @@ plot_ly() |>
   )
 ```
 
-### Compare state and territory medians
+### Compare state and territory scores
 
-Bars show the median reported percentage among hospitals with an available score in each state or territory. A median summarizes a group; it is not a hospital rating, and differences can reflect many factors beyond care quality.
+Bars show the middle reported percentage for hospitals in each state or territory. This summary is not a hospital rating; differences can have many causes.
 
 ```{r}
 state_summary <- imaging |>
@@ -102,6 +105,7 @@ plot_ly(
   x = ~median_score,
   y = ~State,
   color = ~Measure,
+  colors = c("#14B8A6", "#EC4899"),
   type = "bar",
   orientation = "h",
   text = ~paste0(
@@ -113,23 +117,27 @@ plot_ly(
   layout(
     title = "Median Reported Percentage by State or Territory",
     barmode = "group",
-    xaxis = list(title = "Median reported measure percentage (%)"),
     yaxis = list(
       title = "State or territory",
       categoryorder = "array",
       categoryarray = sort(unique(state_summary$State)),
-      autorange = "reversed"
+      autorange = "reversed",
+      gridcolor = "#E2E8F0"
     ),
     legend = list(title = list(text = "CMS measure")),
     margin = list(l = 80),
-    height = 950
+    height = 950,
+    paper_bgcolor = "rgba(0,0,0,0)",
+    plot_bgcolor = "rgba(0,0,0,0)",
+    font = list(color = "#334155"),
+    xaxis = list(title = "Median reported measure percentage (%)", gridcolor = "#E2E8F0")
   )
 ```
 
 
-## Interactive State Explorer
+## Find hospitals in a state
 
-Choose a state or territory and an imaging measure to explore individual hospital scores. The chart updates instantly without reloading the page.
+Choose a state or territory and a measure to see hospital scores. The chart updates when you change either choice.
 
 ```{r}
 #| results: asis
@@ -208,7 +216,7 @@ cat('
       type: "bar",
       orientation: "h",
       marker: {
-        color: measure === "OP-10" ? "#167d8d" : "#d87850"
+        color: measure === "OP-10" ? "#14B8A6" : "#EC4899"
       },
       hovertemplate: "%{y}<br>Reported score: %{x:.1f}%<extra></extra>"
     };
@@ -237,9 +245,9 @@ The chart displays available hospital-reported percentages, not a ranking of cli
 
 ---
 
-## Measure guide
+## What the measures mean
 
-- **OP-10 — Abdomen CT Use of Contrast Material:** The reported percentage of outpatient abdominal CT examinations performed both with and without contrast.
-- **OP-39 — Breast Cancer Screening Recall Rates:** The reported percentage of screening mammograms followed by diagnostic imaging within 45 days.
+- **OP-10 — Abdomen CT with contrast:** The percentage of outpatient abdominal CT exams done both with and without contrast.
+- **OP-39 — Breast screening follow-up:** The percentage of screening mammograms followed by more imaging within 45 days.
 
-The measures describe different processes and should not be read as a single score of hospital quality. The CMS dataset provides hospital-level reported percentages; it does not explain why a particular hospital's value differs.
+These measures describe different processes, not overall hospital quality. The data does not explain why a hospital's score differs.

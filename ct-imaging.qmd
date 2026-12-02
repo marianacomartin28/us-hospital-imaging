@@ -7,11 +7,11 @@ execute:
   message: false
 ---
 
-## What OP-10 measures
+## What does OP-10 measure?
 
-**OP-10 — Abdomen CT Use of Contrast Material** reports the percentage of a hospital's outpatient abdominal CT examinations performed both with and without contrast. Looking at both sets of images can be clinically appropriate in some situations, so a higher percentage is not, by itself, proof of poor care.
+**OP-10** is the percentage of a hospital's outpatient abdominal CT exams done both with and without contrast. This can be appropriate in some cases, so a higher score does not by itself mean poor care.
 
-This CMS measure concerns one specific CT practice; it is not a measure of every CT scan or of overall hospital quality. The charts below show hospitals with an available OP-10 score in the July 1, 2024–June 30, 2025 reporting period.
+This measure covers one CT practice, not every CT scan or overall hospital quality. The charts show available hospital scores from **July 2024–June 2025**.
 
 ```{r}
 library(tidyverse)
@@ -25,9 +25,9 @@ ct_scores <- read_csv(imaging_url, show_col_types = FALSE) |>
 ```
 
 
-## OP-10 at a Glance
+## OP-10 at a glance
 
-Before exploring the charts, these summary statistics show how the reported abdominal CT percentages vary across hospitals.
+These summaries show how reported scores vary across hospitals.
 
 ```{r}
 #| results: asis
@@ -43,17 +43,17 @@ ct_stats <- ct_scores |>
 cat('<div class="imaging-stats">')
 
 cat(sprintf(
-  '<div class="imaging-stat"><strong>%s</strong><span>Hospitals reporting OP-10</span></div>',
+  '<div class="imaging-stat"><span class="stat-icon" aria-hidden="true">🏥</span><strong>%s</strong><span>Hospitals reporting OP-10</span></div>',
   format(ct_stats$hospitals, big.mark = ",")
 ))
 
 cat(sprintf(
-  '<div class="imaging-stat"><strong>%.1f%%</strong><span>Median reported OP-10 score</span></div>',
+  '<div class="imaging-stat"><span class="stat-icon" aria-hidden="true">🩻</span><strong>%.1f%%</strong><span>Median reported OP-10 score</span></div>',
   ct_stats$median_score
 ))
 
 cat(sprintf(
-  '<div class="imaging-stat"><strong>%.1f%%–%.1f%%</strong><span>Middle 50%% of hospital scores</span></div>',
+  '<div class="imaging-stat"><span class="stat-icon" aria-hidden="true">📊</span><strong>%.1f%%–%.1f%%</strong><span>Middle 50%% of hospital scores</span></div>',
   ct_stats$q25,
   ct_stats$q75
 ))
@@ -61,15 +61,15 @@ cat(sprintf(
 cat('</div>')
 ```
 
-The middle 50% of hospitals provides a useful picture of typical variation, without allowing a small number of unusually high percentages to dominate the comparison.
+The middle 50% gives a sense of the typical range without being overly affected by unusually high scores.
 
-These statistics describe reported CT imaging practices. They do not establish whether an individual scan was clinically appropriate.
+These are reported patterns; they cannot tell whether a particular scan was appropriate.
 
 ---
 
-## Distribution across hospitals
+## How scores vary across hospitals
 
-Each bar represents the number of reporting hospitals in a score range. The interactive chart lets you inspect individual bins; the percentage is the CMS-reported score, not a patient-level rate calculated here.
+Each bar counts hospitals in a score range. Hover over the interactive chart to inspect details.
 
 ```{r}
 plot_ly(
@@ -77,18 +77,21 @@ plot_ly(
   x = ~Score,
   type = "histogram",
   xbins = list(size = 1.5),
-  marker = list(color = "#167d8d")
+  marker = list(color = "#14B8A6")
 ) |>
   layout(
     title = "OP-10 Abdomen CT Scores Across Hospitals",
-    xaxis = list(title = "Reported OP-10 percentage (%)"),
-    yaxis = list(title = "Number of hospitals")
+    xaxis = list(title = "Reported OP-10 percentage (%)", gridcolor = "#E2E8F0"),
+    yaxis = list(title = "Number of hospitals", gridcolor = "#E2E8F0"),
+    paper_bgcolor = "rgba(0,0,0,0)",
+    plot_bgcolor = "rgba(0,0,0,0)",
+    font = list(color = "#334155")
   )
 ```
 
-## Compare median scores by state or territory
+## Compare scores by state or territory
 
-This chart summarizes reporting hospitals with a median for each state or territory. It is descriptive: differences do not account for patient mix, clinical reasons for imaging, or other factors.
+This chart shows the middle score for each state or territory. Differences may reflect patient needs and other factors, not just imaging practices.
 
 ```{r}
 ct_by_state <- ct_scores |>
@@ -106,16 +109,19 @@ plot_ly(
   y = ~reorder(State, median_score),
   type = "bar",
   orientation = "h",
-  marker = list(color = "#167d8d"),
+  marker = list(color = "#14B8A6"),
   text = ~paste0("Hospitals with scores: ", hospitals),
   hovertemplate = "%{y}<br>Median: %{x:.1f}%<br>%{text}<extra></extra>"
 ) |>
   layout(
     title = "Median OP-10 Score by State or Territory",
-    xaxis = list(title = "Median reported percentage (%)"),
-    yaxis = list(title = "State or territory"),
+    xaxis = list(title = "Median reported percentage (%)", gridcolor = "#E2E8F0"),
+    yaxis = list(title = "State or territory", gridcolor = "#E2E8F0"),
     margin = list(l = 80),
-    height = 950
+    height = 950,
+    paper_bgcolor = "rgba(0,0,0,0)",
+    plot_bgcolor = "rgba(0,0,0,0)",
+    font = list(color = "#334155")
   )
 ```
 

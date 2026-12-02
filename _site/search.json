@@ -4,28 +4,28 @@
     "href": "explore.html",
     "title": "Explore Hospital Imaging Data",
     "section": "",
-    "text": "These interactive charts use the CMS reporting period July 1, 2024–June 30, 2025. Each record is a hospital’s reported percentage for one measure. Select or hide measures in the legend, and hover over marks for details.\n\n\nEach bar counts hospitals whose reported percentage falls in that score range. The measures are overlaid for comparison; use the menu to view either measure alone.\n\n\n\n\n\n\n\n\n\nBars show the median reported percentage among hospitals with an available score in each state or territory. A median summarizes a group; it is not a hospital rating, and differences can reflect many factors beyond care quality."
+    "text": "These interactive charts show hospital-reported percentages for July 2024–June 2025. Choose measures in the chart menu, or hover over a chart for details.\n\n\nEach bar counts hospitals whose reported percentage falls in that score range. The measures are overlaid for comparison; use the menu to view either measure alone.\n\n\n\n\n\n\n\n\n\nBars show the middle reported percentage for hospitals in each state or territory. This summary is not a hospital rating; differences can have many causes."
   },
   {
-    "objectID": "explore.html#explore-the-reported-measures",
-    "href": "explore.html#explore-the-reported-measures",
+    "objectID": "explore.html#explore-hospital-imaging-scores",
+    "href": "explore.html#explore-hospital-imaging-scores",
     "title": "Explore Hospital Imaging Data",
     "section": "",
-    "text": "These interactive charts use the CMS reporting period July 1, 2024–June 30, 2025. Each record is a hospital’s reported percentage for one measure. Select or hide measures in the legend, and hover over marks for details.\n\n\nEach bar counts hospitals whose reported percentage falls in that score range. The measures are overlaid for comparison; use the menu to view either measure alone.\n\n\n\n\n\n\n\n\n\nBars show the median reported percentage among hospitals with an available score in each state or territory. A median summarizes a group; it is not a hospital rating, and differences can reflect many factors beyond care quality."
+    "text": "These interactive charts show hospital-reported percentages for July 2024–June 2025. Choose measures in the chart menu, or hover over a chart for details.\n\n\nEach bar counts hospitals whose reported percentage falls in that score range. The measures are overlaid for comparison; use the menu to view either measure alone.\n\n\n\n\n\n\n\n\n\nBars show the middle reported percentage for hospitals in each state or territory. This summary is not a hospital rating; differences can have many causes."
   },
   {
-    "objectID": "explore.html#interactive-state-explorer",
-    "href": "explore.html#interactive-state-explorer",
+    "objectID": "explore.html#find-hospitals-in-a-state",
+    "href": "explore.html#find-hospitals-in-a-state",
     "title": "Explore Hospital Imaging Data",
-    "section": "Interactive State Explorer",
-    "text": "Interactive State Explorer\nChoose a state or territory and an imaging measure to explore individual hospital scores. The chart updates instantly without reloading the page.\n\nState or territoryAKALARAZCACOCTDCDEFLGAGUHIIAIDILINKSKYLAMAMDMEMIMNMOMSMTNCNDNENHNJNMNVNYOHOKORPAPRRISCSDTNTXUTVAVIVTWAWIWVWYImaging measureOP-10: Abdomen CTOP-39: Breast screening\n\n\n\n\n\n\n\nThe chart displays available hospital-reported percentages, not a ranking of clinical quality. Hospitals with missing scores are excluded. Differences may reflect patient populations, reporting practices, and clinical circumstances."
+    "section": "Find hospitals in a state",
+    "text": "Find hospitals in a state\nChoose a state or territory and a measure to see hospital scores. The chart updates when you change either choice.\n\nState or territoryAKALARAZCACOCTDCDEFLGAGUHIIAIDILINKSKYLAMAMDMEMIMNMOMSMTNCNDNENHNJNMNVNYOHOKORPAPRRISCSDTNTXUTVAVIVTWAWIWVWYImaging measureOP-10: Abdomen CTOP-39: Breast screening\n\n\n\n\n\n\n\nThe chart displays available hospital-reported percentages, not a ranking of clinical quality. Hospitals with missing scores are excluded. Differences may reflect patient populations, reporting practices, and clinical circumstances."
   },
   {
-    "objectID": "explore.html#measure-guide",
-    "href": "explore.html#measure-guide",
+    "objectID": "explore.html#what-the-measures-mean",
+    "href": "explore.html#what-the-measures-mean",
     "title": "Explore Hospital Imaging Data",
-    "section": "Measure guide",
-    "text": "Measure guide\n\nOP-10 — Abdomen CT Use of Contrast Material: The reported percentage of outpatient abdominal CT examinations performed both with and without contrast.\nOP-39 — Breast Cancer Screening Recall Rates: The reported percentage of screening mammograms followed by diagnostic imaging within 45 days.\n\nThe measures describe different processes and should not be read as a single score of hospital quality. The CMS dataset provides hospital-level reported percentages; it does not explain why a particular hospital’s value differs."
+    "section": "What the measures mean",
+    "text": "What the measures mean\n\nOP-10 — Abdomen CT with contrast: The percentage of outpatient abdominal CT exams done both with and without contrast.\nOP-39 — Breast screening follow-up: The percentage of screening mammograms followed by more imaging within 45 days.\n\nThese measures describe different processes, not overall hospital quality. The data does not explain why a hospital’s score differs."
   },
   {
     "objectID": "about.html",
@@ -79,37 +79,65 @@
   {
     "objectID": "index.html",
     "href": "index.html",
-    "title": "U.S. Hospital Imaging Quality",
+    "title": "How do hospitals use medical imaging?",
     "section": "",
-    "text": "python3 - &lt;&lt;‘PY’ from pathlib import Path\np = Path(“index.qmd”) content = p.read_text()\nold = ‘filter(!is.na(Score), Measure ID %in% c(“OP-10”, “OP-39”))’ new = ‘dplyr::filter(!is.na(Score), Measure ID %in% c(“OP-10”, “OP-39”))’\nif old not in content: raise SystemExit(“No se encontró la línea esperada. No se modificó nada.”)\ncontent = content.replace(old, new, 1) p.write_text(content)\nprint(“Error corregido correctamente.”) PY"
+    "text": "See how hospitals report abdominal CT and breast-screening measures. Each panel shows the range of reported scores across hospitals.\n\n\n\n\n\n\n\n\n\n\n\nThese statistics are calculated directly from the CMS dataset.\n\n\n🏥3,982Hospitals with available imaging scores\n\n\n🩻5.0%Median OP-10 CT score\n\n\n🎗️6.6%Median OP-39 recall rate\n\n\n\n\n\nReported percentages vary across hospitals. Most are in a similar range, while some are higher.\nThese differences do not automatically mean better or worse care. Patient needs and clinical decisions can affect the results.\nThe two measures describe different types of imaging, so they should not be combined into one hospital score.\n\n\n\nChoose a page to explore the measures and hospitals:\n\n🔎Explore the dataCompare measures, states, and hospitals. 🩻CT imagingSee how hospitals report abdominal CT use. 🎗️MammographyExplore reported breast-screening follow-up. 📊Hospital comparisonsCompare hospitals reporting both measures. 💡About this projectRead about the project, data, and its limits.\n\n\n\n\nThis project uses the CMS Outpatient Imaging Efficiency – Hospital dataset, reporting period July 2024–June 2025."
+  },
+  {
+    "objectID": "index.html#imaging-at-a-glance",
+    "href": "index.html#imaging-at-a-glance",
+    "title": "How do hospitals use medical imaging?",
+    "section": "",
+    "text": "These statistics are calculated directly from the CMS dataset.\n\n\n🏥3,982Hospitals with available imaging scores\n\n\n🩻5.0%Median OP-10 CT score\n\n\n🎗️6.6%Median OP-39 recall rate"
+  },
+  {
+    "objectID": "index.html#what-can-we-learn",
+    "href": "index.html#what-can-we-learn",
+    "title": "How do hospitals use medical imaging?",
+    "section": "",
+    "text": "Reported percentages vary across hospitals. Most are in a similar range, while some are higher.\nThese differences do not automatically mean better or worse care. Patient needs and clinical decisions can affect the results.\nThe two measures describe different types of imaging, so they should not be combined into one hospital score."
+  },
+  {
+    "objectID": "index.html#explore-the-website",
+    "href": "index.html#explore-the-website",
+    "title": "How do hospitals use medical imaging?",
+    "section": "",
+    "text": "Choose a page to explore the measures and hospitals:\n\n🔎Explore the dataCompare measures, states, and hospitals. 🩻CT imagingSee how hospitals report abdominal CT use. 🎗️MammographyExplore reported breast-screening follow-up. 📊Hospital comparisonsCompare hospitals reporting both measures. 💡About this projectRead about the project, data, and its limits."
+  },
+  {
+    "objectID": "index.html#data-source",
+    "href": "index.html#data-source",
+    "title": "How do hospitals use medical imaging?",
+    "section": "",
+    "text": "This project uses the CMS Outpatient Imaging Efficiency – Hospital dataset, reporting period July 2024–June 2025."
   },
   {
     "objectID": "story.html",
     "href": "story.html",
     "title": "Hospital Comparisons",
     "section": "",
-    "text": "Hospitals across the United States report outpatient imaging measures to the Centers for Medicare & Medicaid Services (CMS). Two of these measures describe different parts of medical imaging: OP-10, the percentage of outpatient abdominal CT examinations performed both with and without contrast material, and OP-39, the percentage of breast cancer screening examinations followed by additional imaging within 45 days.\nA natural question is whether hospitals reporting higher percentages for one measure also tend to report higher percentages for the other. Because these measures concern different procedures and patient populations, any relationship must be interpreted carefully."
+    "text": "Hospitals report outpatient imaging measures to the Centers for Medicare & Medicaid Services (CMS). OP-10 tracks abdominal CT exams done both with and without contrast. OP-39 tracks screening mammograms followed by more imaging within 45 days.\nDo hospitals with higher scores on one measure also have higher scores on the other? These measures cover different procedures, so any pattern needs context."
   },
   {
-    "objectID": "story.html#the-story-two-measures-different-patterns",
-    "href": "story.html#the-story-two-measures-different-patterns",
+    "objectID": "story.html#two-measures-different-patterns",
+    "href": "story.html#two-measures-different-patterns",
     "title": "Hospital Comparisons",
     "section": "",
-    "text": "Hospitals across the United States report outpatient imaging measures to the Centers for Medicare & Medicaid Services (CMS). Two of these measures describe different parts of medical imaging: OP-10, the percentage of outpatient abdominal CT examinations performed both with and without contrast material, and OP-39, the percentage of breast cancer screening examinations followed by additional imaging within 45 days.\nA natural question is whether hospitals reporting higher percentages for one measure also tend to report higher percentages for the other. Because these measures concern different procedures and patient populations, any relationship must be interpreted carefully."
+    "text": "Hospitals report outpatient imaging measures to the Centers for Medicare & Medicaid Services (CMS). OP-10 tracks abdominal CT exams done both with and without contrast. OP-39 tracks screening mammograms followed by more imaging within 45 days.\nDo hospitals with higher scores on one measure also have higher scores on the other? These measures cover different procedures, so any pattern needs context."
   },
   {
     "objectID": "story.html#what-do-the-hospital-level-data-show",
     "href": "story.html#what-do-the-hospital-level-data-show",
     "title": "Hospital Comparisons",
     "section": "What Do the Hospital-Level Data Show?",
-    "text": "What Do the Hospital-Level Data Show?\n\n\n\n\n\n\n\n\n\nThe chart includes 3,169 hospitals with valid values for both measures. The median OP-10 percentage in this group is 5.3%, while the median OP-39 percentage is 6.6%. The Spearman rank correlation between the two measures is -0.01, which describes how strongly their reported percentages tend to move together across hospitals.\nThe points also show that hospitals can have quite different combinations of CT and breast screening percentages. This is an important limitation of using one number to describe a facility: neither measure alone provides a complete assessment of hospital quality. Differences may reflect clinical practices, patient populations, or other factors that cannot be established from this dataset."
+    "text": "What Do the Hospital-Level Data Show?\n\n\n\n\n\n\n\n\n\nThe chart includes 3,169 hospitals with scores for both measures. Their median OP-10 score is 5.3%; their median OP-39 score is 6.6%. The Spearman correlation is -0.01. It summarizes how much the scores tend to change together.\nHospitals show many combinations of CT and breast screening scores. Neither measure alone describes overall hospital quality. Differences may reflect clinical practices, patient needs, or other factors not captured in this dataset."
   },
   {
     "objectID": "story.html#explore-individual-hospitals",
     "href": "story.html#explore-individual-hospitals",
     "title": "Hospital Comparisons",
     "section": "Explore Individual Hospitals",
-    "text": "Explore Individual Hospitals\nThe fixed chart above tells the overall story. The interactive version below lets you investigate individual facilities.\nHow to use it: Hover over any point to see the hospital name, state, and both reported percentages. You can also zoom into clusters of hospitals."
+    "text": "Explore Individual Hospitals\nThe chart above shows the overall pattern. Use the interactive chart below to explore individual hospitals.\nHow to use it: Hover over a point to see the hospital, state, and both scores. Zoom in to inspect groups of hospitals."
   },
   {
     "objectID": "story.html#key-takeaway",
@@ -123,69 +151,69 @@
     "href": "mammography.html",
     "title": "Mammography",
     "section": "",
-    "text": "OP-39 — Breast Cancer Screening Recall Rates reports the percentage of screening mammograms followed by diagnostic imaging within 45 days. Follow-up may include additional mammography, ultrasound, or MRI.\nA recall can be a necessary part of screening, while unnecessary follow-up can add cost and anxiety. The rate alone cannot distinguish appropriate follow-up from avoidable callbacks, and it should not be treated as a stand-alone measure of a hospital’s overall quality.\nThe charts below use hospitals with an available OP-39 score in the July 1, 2024–June 30, 2025 reporting period."
+    "text": "OP-39 is the percentage of screening mammograms followed by more imaging within 45 days. Follow-up may include mammography, ultrasound, or MRI.\nSome call-backs are needed; others can cause extra worry, visits, and cost. This score alone cannot tell the difference or measure a hospital’s overall quality.\nThe charts show available hospital scores from July 2024–June 2025."
   },
   {
-    "objectID": "mammography.html#what-op-39-measures",
-    "href": "mammography.html#what-op-39-measures",
+    "objectID": "mammography.html#what-does-op-39-measure",
+    "href": "mammography.html#what-does-op-39-measure",
     "title": "Mammography",
     "section": "",
-    "text": "OP-39 — Breast Cancer Screening Recall Rates reports the percentage of screening mammograms followed by diagnostic imaging within 45 days. Follow-up may include additional mammography, ultrasound, or MRI.\nA recall can be a necessary part of screening, while unnecessary follow-up can add cost and anxiety. The rate alone cannot distinguish appropriate follow-up from avoidable callbacks, and it should not be treated as a stand-alone measure of a hospital’s overall quality.\nThe charts below use hospitals with an available OP-39 score in the July 1, 2024–June 30, 2025 reporting period."
+    "text": "OP-39 is the percentage of screening mammograms followed by more imaging within 45 days. Follow-up may include mammography, ultrasound, or MRI.\nSome call-backs are needed; others can cause extra worry, visits, and cost. This score alone cannot tell the difference or measure a hospital’s overall quality.\nThe charts show available hospital scores from July 2024–June 2025."
   },
   {
     "objectID": "mammography.html#op-39-at-a-glance",
     "href": "mammography.html#op-39-at-a-glance",
     "title": "Mammography",
-    "section": "OP-39 at a Glance",
-    "text": "OP-39 at a Glance\nThese statistics summarize the reported breast screening recall percentages across hospitals. A recall means that additional diagnostic imaging followed a screening mammogram within 45 days.\n\n\n3,247Hospitals reporting OP-39\n\n\n6.6%Median breast screening recall rate\n\n\n4.7%–8.9%Middle 50% of hospital scores\n\n\n\nUnderstanding Recall Rates\nA screening mammogram may identify an area that requires further examination. In these cases, a patient may be called back for additional mammography, ultrasound, or other diagnostic imaging.\nRecall rates matter because unnecessary callbacks can create anxiety, extra appointments, and additional costs. However, follow-up imaging can also be essential for investigating suspicious findings.\nA lower recall rate is not automatically better. Interpreting these percentages requires clinical context, including the patients being screened and the reasons for additional imaging."
+    "section": "OP-39 at a glance",
+    "text": "OP-39 at a glance\nThese summaries show how reported follow-up scores vary across hospitals.\n\n\n🏥3,247Hospitals reporting OP-39\n\n\n🎗️6.6%Median breast screening recall rate\n\n\n📊4.7%–8.9%Middle 50% of hospital scores\n\n\n\nWhat does a recall mean?\nA mammogram may show an area that needs a closer look. The patient may be asked to return for another mammogram, ultrasound, or other imaging.\nExtra visits can cause worry and cost, but follow-up imaging can also be important.\nA lower score is not automatically better. The score does not show why patients needed follow-up."
   },
   {
-    "objectID": "mammography.html#distribution-across-hospitals",
-    "href": "mammography.html#distribution-across-hospitals",
+    "objectID": "mammography.html#how-scores-vary-across-hospitals",
+    "href": "mammography.html#how-scores-vary-across-hospitals",
     "title": "Mammography",
-    "section": "Distribution across hospitals",
-    "text": "Distribution across hospitals\nEach bar counts reporting hospitals in a score range. Explore the shape of the distribution, but remember that the reported percentage is not a direct measure of cancer detection or patient outcomes."
+    "section": "How scores vary across hospitals",
+    "text": "How scores vary across hospitals\nEach bar counts hospitals in a score range. This percentage does not show cancer detection or patient outcomes."
   },
   {
-    "objectID": "mammography.html#compare-median-scores-by-state-or-territory",
-    "href": "mammography.html#compare-median-scores-by-state-or-territory",
+    "objectID": "mammography.html#compare-scores-by-state-or-territory",
+    "href": "mammography.html#compare-scores-by-state-or-territory",
     "title": "Mammography",
-    "section": "Compare median scores by state or territory",
-    "text": "Compare median scores by state or territory\nThe state or territory median summarizes available hospital scores; it does not adjust for patient populations or clinical context and is not a ranking of care quality.\n\n\n\n\n\n\nFor measure specifications and source data, see the CMS Outpatient Imaging Efficiency dataset."
+    "section": "Compare scores by state or territory",
+    "text": "Compare scores by state or territory\nThis chart shows the middle score among reporting hospitals in each state or territory. It is not a ranking of care quality.\n\n\n\n\n\n\nFor measure specifications and source data, see the CMS Outpatient Imaging Efficiency dataset."
   },
   {
     "objectID": "ct-imaging.html",
     "href": "ct-imaging.html",
     "title": "CT Imaging",
     "section": "",
-    "text": "OP-10 — Abdomen CT Use of Contrast Material reports the percentage of a hospital’s outpatient abdominal CT examinations performed both with and without contrast. Looking at both sets of images can be clinically appropriate in some situations, so a higher percentage is not, by itself, proof of poor care.\nThis CMS measure concerns one specific CT practice; it is not a measure of every CT scan or of overall hospital quality. The charts below show hospitals with an available OP-10 score in the July 1, 2024–June 30, 2025 reporting period."
+    "text": "OP-10 is the percentage of a hospital’s outpatient abdominal CT exams done both with and without contrast. This can be appropriate in some cases, so a higher score does not by itself mean poor care.\nThis measure covers one CT practice, not every CT scan or overall hospital quality. The charts show available hospital scores from July 2024–June 2025."
   },
   {
-    "objectID": "ct-imaging.html#what-op-10-measures",
-    "href": "ct-imaging.html#what-op-10-measures",
+    "objectID": "ct-imaging.html#what-does-op-10-measure",
+    "href": "ct-imaging.html#what-does-op-10-measure",
     "title": "CT Imaging",
     "section": "",
-    "text": "OP-10 — Abdomen CT Use of Contrast Material reports the percentage of a hospital’s outpatient abdominal CT examinations performed both with and without contrast. Looking at both sets of images can be clinically appropriate in some situations, so a higher percentage is not, by itself, proof of poor care.\nThis CMS measure concerns one specific CT practice; it is not a measure of every CT scan or of overall hospital quality. The charts below show hospitals with an available OP-10 score in the July 1, 2024–June 30, 2025 reporting period."
+    "text": "OP-10 is the percentage of a hospital’s outpatient abdominal CT exams done both with and without contrast. This can be appropriate in some cases, so a higher score does not by itself mean poor care.\nThis measure covers one CT practice, not every CT scan or overall hospital quality. The charts show available hospital scores from July 2024–June 2025."
   },
   {
     "objectID": "ct-imaging.html#op-10-at-a-glance",
     "href": "ct-imaging.html#op-10-at-a-glance",
     "title": "CT Imaging",
-    "section": "OP-10 at a Glance",
-    "text": "OP-10 at a Glance\nBefore exploring the charts, these summary statistics show how the reported abdominal CT percentages vary across hospitals.\n\n\n3,904Hospitals reporting OP-10\n\n\n5.0%Median reported OP-10 score\n\n\n3.0%–7.6%Middle 50% of hospital scores\n\n\nThe middle 50% of hospitals provides a useful picture of typical variation, without allowing a small number of unusually high percentages to dominate the comparison.\nThese statistics describe reported CT imaging practices. They do not establish whether an individual scan was clinically appropriate."
+    "section": "OP-10 at a glance",
+    "text": "OP-10 at a glance\nThese summaries show how reported scores vary across hospitals.\n\n\n🏥3,904Hospitals reporting OP-10\n\n\n🩻5.0%Median reported OP-10 score\n\n\n📊3.0%–7.6%Middle 50% of hospital scores\n\n\nThe middle 50% gives a sense of the typical range without being overly affected by unusually high scores.\nThese are reported patterns; they cannot tell whether a particular scan was appropriate."
   },
   {
-    "objectID": "ct-imaging.html#distribution-across-hospitals",
-    "href": "ct-imaging.html#distribution-across-hospitals",
+    "objectID": "ct-imaging.html#how-scores-vary-across-hospitals",
+    "href": "ct-imaging.html#how-scores-vary-across-hospitals",
     "title": "CT Imaging",
-    "section": "Distribution across hospitals",
-    "text": "Distribution across hospitals\nEach bar represents the number of reporting hospitals in a score range. The interactive chart lets you inspect individual bins; the percentage is the CMS-reported score, not a patient-level rate calculated here."
+    "section": "How scores vary across hospitals",
+    "text": "How scores vary across hospitals\nEach bar counts hospitals in a score range. Hover over the interactive chart to inspect details."
   },
   {
-    "objectID": "ct-imaging.html#compare-median-scores-by-state-or-territory",
-    "href": "ct-imaging.html#compare-median-scores-by-state-or-territory",
+    "objectID": "ct-imaging.html#compare-scores-by-state-or-territory",
+    "href": "ct-imaging.html#compare-scores-by-state-or-territory",
     "title": "CT Imaging",
-    "section": "Compare median scores by state or territory",
-    "text": "Compare median scores by state or territory\nThis chart summarizes reporting hospitals with a median for each state or territory. It is descriptive: differences do not account for patient mix, clinical reasons for imaging, or other factors.\n\n\n\n\n\n\nFor measure specifications and source data, see the CMS Outpatient Imaging Efficiency dataset."
+    "section": "Compare scores by state or territory",
+    "text": "Compare scores by state or territory\nThis chart shows the middle score for each state or territory. Differences may reflect patient needs and other factors, not just imaging practices.\n\n\n\n\n\n\nFor measure specifications and source data, see the CMS Outpatient Imaging Efficiency dataset."
   }
 ]

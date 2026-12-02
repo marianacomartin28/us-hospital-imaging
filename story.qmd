@@ -29,11 +29,11 @@ hospital_scores <- read_csv(imaging_url, show_col_types = FALSE) |>
   )
 ```
 
-## The Story: Two Measures, Different Patterns
+## Two measures, different patterns
 
-Hospitals across the United States report outpatient imaging measures to the Centers for Medicare & Medicaid Services (CMS). Two of these measures describe different parts of medical imaging: **OP-10**, the percentage of outpatient abdominal CT examinations performed both with and without contrast material, and **OP-39**, the percentage of breast cancer screening examinations followed by additional imaging within 45 days.
+Hospitals report outpatient imaging measures to the Centers for Medicare & Medicaid Services (CMS). **OP-10** tracks abdominal CT exams done both with and without contrast. **OP-39** tracks screening mammograms followed by more imaging within 45 days.
 
-A natural question is whether hospitals reporting higher percentages for one measure also tend to report higher percentages for the other. Because these measures concern different procedures and patient populations, any relationship must be interpreted carefully.
+Do hospitals with higher scores on one measure also have higher scores on the other? These measures cover different procedures, so any pattern needs context.
 
 ## What Do the Hospital-Level Data Show?
 
@@ -47,19 +47,19 @@ ggplot(
   aes(x = ct_score, y = recall_score)
 ) +
   geom_point(
-    color = "#167d8d",
+    color = "#6366F1",
     alpha = 0.3,
     size = 1.6
   ) +
   geom_vline(
     xintercept = median(hospital_scores$ct_score),
     linetype = "dashed",
-    color = "#d87850"
+    color = "#14B8A6"
   ) +
   geom_hline(
     yintercept = median(hospital_scores$recall_score),
     linetype = "dashed",
-    color = "#d87850"
+    color = "#EC4899"
   ) +
   labs(
     title = "How Do CT and Breast Screening Measures Compare?",
@@ -73,10 +73,13 @@ ggplot(
   ) +
   theme_minimal(base_size = 12) +
   theme(
-    plot.title = element_text(face = "bold", color = "#17364b"),
+    plot.title = element_text(face = "bold", color = "#3730A3"),
     plot.subtitle = element_text(color = "#475569"),
     panel.grid.minor = element_blank(),
-    plot.caption = element_text(color = "#64748b")
+    panel.grid.major = element_line(color = "#E2E8F0"),
+    plot.caption = element_text(color = "#64748b"),
+    plot.background = element_rect(fill = "white", color = NA),
+    panel.background = element_rect(fill = "white", color = NA)
   )
 ```
 
@@ -90,15 +93,15 @@ summary_stats <- hospital_scores |>
   )
 ```
 
-The chart includes **`r format(summary_stats$n, big.mark = ",")` hospitals** with valid values for both measures. The median OP-10 percentage in this group is **`r sprintf("%.1f", summary_stats$median_ct)`%**, while the median OP-39 percentage is **`r sprintf("%.1f", summary_stats$median_recall)`%**. The Spearman rank correlation between the two measures is **`r sprintf("%.2f", summary_stats$correlation)`**, which describes how strongly their reported percentages tend to move together across hospitals.
+The chart includes **`r format(summary_stats$n, big.mark = ",")` hospitals** with scores for both measures. Their median OP-10 score is **`r sprintf("%.1f", summary_stats$median_ct)`%**; their median OP-39 score is **`r sprintf("%.1f", summary_stats$median_recall)`%**. The Spearman correlation is **`r sprintf("%.2f", summary_stats$correlation)`**. It summarizes how much the scores tend to change together.
 
-The points also show that hospitals can have quite different combinations of CT and breast screening percentages. This is an important limitation of using one number to describe a facility: **neither measure alone provides a complete assessment of hospital quality**. Differences may reflect clinical practices, patient populations, or other factors that cannot be established from this dataset.
+Hospitals show many combinations of CT and breast screening scores. **Neither measure alone describes overall hospital quality.** Differences may reflect clinical practices, patient needs, or other factors not captured in this dataset.
 
 ## Explore Individual Hospitals
 
-The fixed chart above tells the overall story. The interactive version below lets you investigate individual facilities.
+The chart above shows the overall pattern. Use the interactive chart below to explore individual hospitals.
 
-**How to use it:** Hover over any point to see the hospital name, state, and both reported percentages. You can also zoom into clusters of hospitals.
+**How to use it:** Hover over a point to see the hospital, state, and both scores. Zoom in to inspect groups of hospitals.
 
 ```{r}
 plot_ly(
@@ -114,7 +117,7 @@ plot_ly(
     "<br>OP-39 breast screening recall: ", recall_score, "%"
   ),
   marker = list(
-    color = "#167d8d",
+    color = "#6366F1",
     opacity = 0.5,
     size = 7
   ),
@@ -122,8 +125,11 @@ plot_ly(
 ) |>
   layout(
     title = "Interactive Hospital Comparisons",
-    xaxis = list(title = "OP-10 abdominal CT (%)"),
-    yaxis = list(title = "OP-39 breast screening recall (%)")
+    xaxis = list(title = "OP-10 abdominal CT (%)", gridcolor = "#E2E8F0"),
+    yaxis = list(title = "OP-39 breast screening recall (%)", gridcolor = "#E2E8F0"),
+    paper_bgcolor = "rgba(0,0,0,0)",
+    plot_bgcolor = "rgba(0,0,0,0)",
+    font = list(color = "#334155")
   )
 ```
 

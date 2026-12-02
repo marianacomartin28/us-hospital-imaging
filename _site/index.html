@@ -6,6 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="description" content="Exploring hospital-reported CT imaging and breast screening measures across the United States.">
 
 <title>U.S. Hospital Imaging Quality</title>
 <style>
@@ -79,7 +80,7 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="styles.css">
 </head>
 
-<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+<body class="nav-fixed fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -133,23 +134,60 @@ ul.task-list li input[type="checkbox"] {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
-    </div>
+    
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"></header>
 
 
 
 
-<p>python3 - &lt;&lt;‘PY’ from pathlib import Path</p>
-<p>p = Path(“index.qmd”) content = p.read_text()</p>
-<p>old = ‘filter(!is.na(Score), <code>Measure ID</code> %in% c(“OP-10”, “OP-39”))’ new = ‘dplyr::filter(!is.na(Score), <code>Measure ID</code> %in% c(“OP-10”, “OP-39”))’</p>
-<p>if old not in content: raise SystemExit(“No se encontró la línea esperada. No se modificó nada.”)</p>
-<p>content = content.replace(old, new, 1) p.write_text(content)</p>
-<p>print(“Error corregido correctamente.”) PY</p>
+<section id="how-do-hospitals-use-medical-imaging" class="level1">
+<h1>How do hospitals use medical imaging?</h1>
+<p>See how hospitals report abdominal CT and breast-screening measures. Each panel shows the range of reported scores across hospitals.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid figure-img" width="1800"></p>
+</figure>
+</div>
+</div>
+</div>
+<section id="imaging-at-a-glance" class="level2">
+<h2 class="anchored" data-anchor-id="imaging-at-a-glance">Imaging at a Glance</h2>
+<p>These statistics are calculated directly from the CMS dataset.</p>
+<div class="imaging-stats">
+<div class="imaging-stat">
+<span class="stat-icon" aria-hidden="true">🏥</span><strong>3,982</strong><span>Hospitals with available imaging scores</span>
+</div>
+<div class="imaging-stat">
+<span class="stat-icon" aria-hidden="true">🩻</span><strong>5.0%</strong><span>Median OP-10 CT score</span>
+</div>
+<div class="imaging-stat">
+<span class="stat-icon" aria-hidden="true">🎗️</span><strong>6.6%</strong><span>Median OP-39 recall rate</span>
+</div>
+</div>
+</section>
+<section id="what-can-we-learn" class="level2">
+<h2 class="anchored" data-anchor-id="what-can-we-learn">What Can We Learn?</h2>
+<p>Reported percentages vary across hospitals. Most are in a similar range, while some are higher.</p>
+<p>These differences do not automatically mean better or worse care. Patient needs and clinical decisions can affect the results.</p>
+<p>The two measures describe different types of imaging, so they should not be combined into one hospital score.</p>
+</section>
+<section id="explore-the-website" class="level2">
+<h2 class="anchored" data-anchor-id="explore-the-website">Explore the Website</h2>
+<p>Choose a page to explore the measures and hospitals:</p>
+<div class="nav-cards">
+<p><a class="nav-card nav-card-indigo" href="explore.html"><span class="nav-card-icon" aria-hidden="true">🔎</span><strong>Explore the data</strong><span>Compare measures, states, and hospitals.</span></a> <a class="nav-card nav-card-teal" href="ct-imaging.html"><span class="nav-card-icon" aria-hidden="true">🩻</span><strong>CT imaging</strong><span>See how hospitals report abdominal CT use.</span></a> <a class="nav-card nav-card-pink" href="mammography.html"><span class="nav-card-icon" aria-hidden="true">🎗️</span><strong>Mammography</strong><span>Explore reported breast-screening follow-up.</span></a> <a class="nav-card nav-card-amber" href="story.html"><span class="nav-card-icon" aria-hidden="true">📊</span><strong>Hospital comparisons</strong><span>Compare hospitals reporting both measures.</span></a> <a class="nav-card nav-card-sky" href="about.html"><span class="nav-card-icon" aria-hidden="true">💡</span><strong>About this project</strong><span>Read about the project, data, and its limits.</span></a></p>
+</div>
+</section>
+<section id="data-source" class="level2">
+<h2 class="anchored" data-anchor-id="data-source">Data Source</h2>
+<p>This project uses the <a href="https://data.cms.gov/provider-data/dataset/wkfw-kthe">CMS Outpatient Imaging Efficiency – Hospital dataset</a>, reporting period July 2024–June 2025.</p>
 
 
+</section>
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

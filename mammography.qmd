@@ -7,13 +7,13 @@ execute:
   message: false
 ---
 
-## What OP-39 measures
+## What does OP-39 measure?
 
-**OP-39 — Breast Cancer Screening Recall Rates** reports the percentage of screening mammograms followed by diagnostic imaging within 45 days. Follow-up may include additional mammography, ultrasound, or MRI.
+**OP-39** is the percentage of screening mammograms followed by more imaging within 45 days. Follow-up may include mammography, ultrasound, or MRI.
 
-A recall can be a necessary part of screening, while unnecessary follow-up can add cost and anxiety. The rate alone cannot distinguish appropriate follow-up from avoidable callbacks, and it should not be treated as a stand-alone measure of a hospital's overall quality.
+Some call-backs are needed; others can cause extra worry, visits, and cost. This score alone cannot tell the difference or measure a hospital's overall quality.
 
-The charts below use hospitals with an available OP-39 score in the July 1, 2024–June 30, 2025 reporting period.
+The charts show available hospital scores from **July 2024–June 2025**.
 
 ```{r}
 library(tidyverse)
@@ -27,9 +27,9 @@ mammography_scores <- read_csv(imaging_url, show_col_types = FALSE) |>
 ```
 
 
-## OP-39 at a Glance
+## OP-39 at a glance
 
-These statistics summarize the reported breast screening recall percentages across hospitals. A recall means that additional diagnostic imaging followed a screening mammogram within 45 days.
+These summaries show how reported follow-up scores vary across hospitals.
 
 ```{r}
 #| results: asis
@@ -45,17 +45,17 @@ mammo_stats <- mammography_scores |>
 cat('<div class="imaging-stats">')
 
 cat(sprintf(
-  '<div class="imaging-stat"><strong>%s</strong><span>Hospitals reporting OP-39</span></div>',
+  '<div class="imaging-stat"><span class="stat-icon" aria-hidden="true">🏥</span><strong>%s</strong><span>Hospitals reporting OP-39</span></div>',
   format(mammo_stats$hospitals, big.mark = ",")
 ))
 
 cat(sprintf(
-  '<div class="imaging-stat"><strong>%.1f%%</strong><span>Median breast screening recall rate</span></div>',
+  '<div class="imaging-stat"><span class="stat-icon" aria-hidden="true">🎗️</span><strong>%.1f%%</strong><span>Median breast screening recall rate</span></div>',
   mammo_stats$median_score
 ))
 
 cat(sprintf(
-  '<div class="imaging-stat"><strong>%.1f%%–%.1f%%</strong><span>Middle 50%% of hospital scores</span></div>',
+  '<div class="imaging-stat"><span class="stat-icon" aria-hidden="true">📊</span><strong>%.1f%%–%.1f%%</strong><span>Middle 50%% of hospital scores</span></div>',
   mammo_stats$q25,
   mammo_stats$q75
 ))
@@ -63,19 +63,19 @@ cat(sprintf(
 cat('</div>')
 ```
 
-### Understanding Recall Rates
+### What does a recall mean?
 
-A screening mammogram may identify an area that requires further examination. In these cases, a patient may be called back for additional mammography, ultrasound, or other diagnostic imaging.
+A mammogram may show an area that needs a closer look. The patient may be asked to return for another mammogram, ultrasound, or other imaging.
 
-Recall rates matter because unnecessary callbacks can create anxiety, extra appointments, and additional costs. However, follow-up imaging can also be essential for investigating suspicious findings.
+Extra visits can cause worry and cost, but follow-up imaging can also be important.
 
-**A lower recall rate is not automatically better.** Interpreting these percentages requires clinical context, including the patients being screened and the reasons for additional imaging.
+**A lower score is not automatically better.** The score does not show why patients needed follow-up.
 
 ---
 
-## Distribution across hospitals
+## How scores vary across hospitals
 
-Each bar counts reporting hospitals in a score range. Explore the shape of the distribution, but remember that the reported percentage is not a direct measure of cancer detection or patient outcomes.
+Each bar counts hospitals in a score range. This percentage does not show cancer detection or patient outcomes.
 
 ```{r}
 plot_ly(
@@ -83,18 +83,21 @@ plot_ly(
   x = ~Score,
   type = "histogram",
   xbins = list(size = 1.5),
-  marker = list(color = "#d87850")
+  marker = list(color = "#EC4899")
 ) |>
   layout(
     title = "OP-39 Breast Cancer Screening Recall Rates",
-    xaxis = list(title = "Reported OP-39 percentage (%)"),
-    yaxis = list(title = "Number of hospitals")
+    xaxis = list(title = "Reported OP-39 percentage (%)", gridcolor = "#E2E8F0"),
+    yaxis = list(title = "Number of hospitals", gridcolor = "#E2E8F0"),
+    paper_bgcolor = "rgba(0,0,0,0)",
+    plot_bgcolor = "rgba(0,0,0,0)",
+    font = list(color = "#334155")
   )
 ```
 
-## Compare median scores by state or territory
+## Compare scores by state or territory
 
-The state or territory median summarizes available hospital scores; it does not adjust for patient populations or clinical context and is not a ranking of care quality.
+This chart shows the middle score among reporting hospitals in each state or territory. It is not a ranking of care quality.
 
 ```{r}
 mammography_by_state <- mammography_scores |>
@@ -112,16 +115,19 @@ plot_ly(
   y = ~reorder(State, median_score),
   type = "bar",
   orientation = "h",
-  marker = list(color = "#d87850"),
+  marker = list(color = "#EC4899"),
   text = ~paste0("Hospitals with scores: ", hospitals),
   hovertemplate = "%{y}<br>Median: %{x:.1f}%<br>%{text}<extra></extra>"
 ) |>
   layout(
     title = "Median OP-39 Score by State or Territory",
-    xaxis = list(title = "Median reported percentage (%)"),
-    yaxis = list(title = "State or territory"),
+    xaxis = list(title = "Median reported percentage (%)", gridcolor = "#E2E8F0"),
+    yaxis = list(title = "State or territory", gridcolor = "#E2E8F0"),
     margin = list(l = 80),
-    height = 950
+    height = 950,
+    paper_bgcolor = "rgba(0,0,0,0)",
+    plot_bgcolor = "rgba(0,0,0,0)",
+    font = list(color = "#334155")
   )
 ```
 

@@ -81,14 +81,14 @@
     "href": "index.html",
     "title": "How do hospitals use medical imaging?",
     "section": "",
-    "text": "See how hospitals report abdominal CT and breast-screening measures. Each panel shows the range of reported scores across hospitals.\n\n\n\n\n\n\n\n\n\n\n\nThese statistics are calculated directly from the CMS dataset.\n\n\n🏥3,982Hospitals with available imaging scores\n\n\n🩻5.0%Median OP-10 CT score\n\n\n🎗️6.6%Median OP-39 recall rate\n\n\n\n\n\nReported percentages vary across hospitals. Most are in a similar range, while some are higher.\nThese differences do not automatically mean better or worse care. Patient needs and clinical decisions can affect the results.\nThe two measures describe different types of imaging, so they should not be combined into one hospital score.\n\n\n\nChoose a page to explore the measures and hospitals:\n\n🔎Explore the dataCompare measures, states, and hospitals. 🩻CT imagingSee how hospitals report abdominal CT use. 🎗️MammographyExplore reported breast-screening follow-up. 📊Hospital comparisonsCompare hospitals reporting both measures. 💡About this projectRead about the project, data, and its limits.\n\n\n\n\nThis project uses the CMS Outpatient Imaging Efficiency – Hospital dataset, reporting period July 2024–June 2025."
+    "text": "See how hospitals report abdominal CT and breast-screening scores.\n\n\n🏥3,982Hospitals with scores\n\n\n🩻5.0%Median CT contrast use\n\n\n🎗️6.6%Median mammography follow-up\n\n\n\n\nHover for hospital counts; use the toolbar to zoom. Dashed lines mark each measure’s middle score (the median).\n\n\n\n\n\n\n\n\n\nReported percentages vary across hospitals. Most are in a similar range, while some are higher.\nThese differences do not automatically mean better or worse care. Patient needs and clinical decisions can affect the results.\nThe two measures describe different types of imaging, so they should not be combined into one hospital score.\n\n\n\nChoose a page to explore the measures and hospitals:\n\n🔎Explore the dataCompare measures, states, and hospitals. 🩻CT imagingSee how hospitals report abdominal CT use. 🎗️MammographyExplore reported breast-screening follow-up. 📊Hospital comparisonsCompare hospitals reporting both measures. 💡About this projectRead about the project, data, and its limits.\n\n\n\n\nThis project uses the CMS Outpatient Imaging Efficiency – Hospital dataset, reporting period July 2024–June 2025."
   },
   {
-    "objectID": "index.html#imaging-at-a-glance",
-    "href": "index.html#imaging-at-a-glance",
+    "objectID": "index.html#hospital-score-distributions",
+    "href": "index.html#hospital-score-distributions",
     "title": "How do hospitals use medical imaging?",
     "section": "",
-    "text": "These statistics are calculated directly from the CMS dataset.\n\n\n🏥3,982Hospitals with available imaging scores\n\n\n🩻5.0%Median OP-10 CT score\n\n\n🎗️6.6%Median OP-39 recall rate"
+    "text": "Hover for hospital counts; use the toolbar to zoom. Dashed lines mark each measure’s middle score (the median)."
   },
   {
     "objectID": "index.html#what-can-we-learn",

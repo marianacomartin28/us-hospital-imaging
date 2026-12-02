@@ -7,13 +7,17 @@ execute:
   message: false
 ---
 
+::: {.home-dashboard}
+
 # How do hospitals use medical imaging?
 
-See how hospitals report abdominal CT and breast-screening measures. Each panel shows the range of reported scores across hospitals.
+See how hospitals report abdominal CT and breast-screening scores.
 
 ```{r}
+#| results: asis
+
 library(tidyverse)
-library(ggplot2)
+library(plotly)
 
 imaging_url <- "https://data.cms.gov/provider-data/sites/default/files/resources/d0134a9a89e59d49426cf5a2ad063b60_1792599881/Outpatient_Imaging_Efficiency-Hospital.csv"
 
@@ -23,61 +27,6 @@ imaging <- read_csv(imaging_url, show_col_types = FALSE) |>
     !is.na(Score),
     `Measure ID` %in% c("OP-10", "OP-39")
   )
-```
-
-```{r}
-#| fig-width: 10
-#| fig-height: 4.2
-#| fig-dpi: 180
-
-imaging_plot <- imaging |>
-  mutate(
-    Measure = case_when(
-      `Measure ID` == "OP-10" ~ "OP-10: Abdomen CT",
-      `Measure ID` == "OP-39" ~ "OP-39: Breast Screening"
-    )
-  )
-
-medians <- imaging_plot |>
-  group_by(Measure) |>
-  summarise(median_score = median(Score), .groups = "drop")
-
-ggplot(imaging_plot, aes(x = Score, fill = Measure)) +
-  geom_histogram(binwidth = 1.5, color = "white", alpha = 0.85) +
-  geom_vline(
-    data = medians,
-    aes(xintercept = median_score),
-    linetype = "dashed",
-    linewidth = 0.8,
-    inherit.aes = FALSE
-  ) +
-  facet_wrap(~Measure, ncol = 2, scales = "free_y") +
-  scale_fill_manual(values = c("#14B8A6", "#EC4899")) +
-  labs(
-    title = "Hospital-Reported Outpatient Imaging Percentages",
-    subtitle = "Distribution of OP-10 and OP-39 scores",
-    x = "Reported percentage (%)",
-    y = "Number of hospitals",
-    caption = "Source: CMS Outpatient Imaging Efficiency – Hospital"
-  ) +
-  theme_minimal(base_size = 12) +
-  theme(
-    legend.position = "none",
-    plot.title = element_text(face = "bold"),
-    strip.text = element_text(face = "bold"),
-    panel.grid.minor = element_blank(),
-    panel.grid.major = element_line(color = "#E2E8F0"),
-    plot.background = element_rect(fill = "white", color = NA),
-    panel.background = element_rect(fill = "white", color = NA)
-  )
-```
-
-## Imaging at a Glance
-
-These statistics are calculated directly from the CMS dataset.
-
-```{r}
-#| results: asis
 
 summary_stats <- imaging |>
   group_by(`Measure ID`) |>
@@ -93,25 +42,144 @@ total_hospitals <- n_distinct(imaging$`Facility ID`)
 
 ct <- summary_stats |> dplyr::filter(`Measure ID` == "OP-10")
 mammo <- summary_stats |> dplyr::filter(`Measure ID` == "OP-39")
+```
+
+```{r}
+#| results: asis
 
 cat('<div class="imaging-stats">')
 
 cat(sprintf(
-  '<div class="imaging-stat"><span class="stat-icon" aria-hidden="true">🏥</span><strong>%s</strong><span>Hospitals with available imaging scores</span></div>',
+  '<div class="imaging-stat"><span class="stat-icon" aria-hidden="true">🏥</span><strong>%s</strong><span>Hospitals with scores</span></div>',
   format(total_hospitals, big.mark = ",")
 ))
 
 cat(sprintf(
-  '<div class="imaging-stat"><span class="stat-icon" aria-hidden="true">🩻</span><strong>%.1f%%</strong><span>Median OP-10 CT score</span></div>',
+  '<div class="imaging-stat"><span class="stat-icon" aria-hidden="true">🩻</span><strong>%.1f%%</strong><span>Median CT contrast use</span></div>',
   ct$median_score
 ))
 
 cat(sprintf(
-  '<div class="imaging-stat"><span class="stat-icon" aria-hidden="true">🎗️</span><strong>%.1f%%</strong><span>Median OP-39 recall rate</span></div>',
+  '<div class="imaging-stat"><span class="stat-icon" aria-hidden="true">🎗️</span><strong>%.1f%%</strong><span>Median mammography follow-up</span></div>',
   mammo$median_score
 ))
 
 cat('</div>')
+```
+
+## Hospital score distributions
+
+Hover for hospital counts; use the toolbar to zoom. Dashed lines mark each measure's middle score (the median).
+
+```{r}
+#| fig-height: 3.6
+
+ct_scores <- imaging |> dplyr::filter(`Measure ID` == "OP-10")
+mammo_scores <- imaging |> dplyr::filter(`Measure ID` == "OP-39")
+
+plot_ly() |>
+  add_histogram(
+    data = ct_scores,
+    x = ~Score,
+    xaxis = "x",
+    yaxis = "y",
+    name = "OP-10: Abdomen CT",
+    xbins = list(size = 1.5),
+    marker = list(color = "#14B8A6", line = list(color = "#ffffff", width = 1)),
+    hovertemplate = "Score: %{x:.1f}%<br>Hospitals: %{y}<extra></extra>"
+  ) |>
+  add_histogram(
+    data = mammo_scores,
+    x = ~Score,
+    xaxis = "x2",
+    yaxis = "y2",
+    name = "OP-39: Breast screening",
+    xbins = list(size = 1.5),
+    marker = list(color = "#EC4899", line = list(color = "#ffffff", width = 1)),
+    hovertemplate = "Score: %{x:.1f}%<br>Hospitals: %{y}<extra></extra>"
+  ) |>
+  layout(
+    height = 310,
+    margin = list(l = 60, r = 25, t = 72, b = 64),
+    paper_bgcolor = "rgba(0,0,0,0)",
+    plot_bgcolor = "rgba(0,0,0,0)",
+    font = list(family = "Arial, sans-serif", size = 12, color = "#1e293b"),
+    showlegend = FALSE,
+    xaxis = list(
+      domain = c(0, 0.47),
+      title = list(text = "Reported score (%)", font = list(size = 13)),
+      tickfont = list(size = 11),
+      gridcolor = "#e2e8f0",
+      zeroline = FALSE
+    ),
+    yaxis = list(
+      title = list(text = "Hospitals", font = list(size = 13)),
+      tickfont = list(size = 11),
+      gridcolor = "#e2e8f0",
+      zeroline = FALSE
+    ),
+    xaxis2 = list(
+      domain = c(0.55, 1),
+      title = list(text = "Reported score (%)", font = list(size = 13)),
+      tickfont = list(size = 11),
+      gridcolor = "#e2e8f0",
+      zeroline = FALSE
+    ),
+    yaxis2 = list(
+      anchor = "x2",
+      title = list(text = "Hospitals", font = list(size = 13)),
+      tickfont = list(size = 11),
+      gridcolor = "#e2e8f0",
+      zeroline = FALSE
+    ),
+    shapes = list(
+      list(
+        type = "line",
+        x0 = ct$median_score,
+        x1 = ct$median_score,
+        y0 = 0,
+        y1 = 1,
+        xref = "x",
+        yref = "paper",
+        line = list(color = "#0f766e", dash = "dash", width = 2)
+      ),
+      list(
+        type = "line",
+        x0 = mammo$median_score,
+        x1 = mammo$median_score,
+        y0 = 0,
+        y1 = 1,
+        xref = "x2",
+        yref = "paper",
+        line = list(color = "#be185d", dash = "dash", width = 2)
+      )
+    ),
+    annotations = list(
+      list(
+        x = 0.235, y = 1.13, xref = "paper", yref = "paper",
+        text = "OP-10 · Abdomen CT", showarrow = FALSE,
+        font = list(size = 14, color = "#0f766e")
+      ),
+      list(
+        x = 0.7, y = 1.13, xref = "paper", yref = "paper",
+        text = "OP-39 · Breast screening", showarrow = FALSE,
+        font = list(size = 14, color = "#be185d")
+      ),
+      list(
+        x = ct$median_score, y = 0.95, xref = "x", yref = "paper",
+        text = paste0("Median ", sprintf("%.1f%%", ct$median_score)),
+        showarrow = FALSE, xanchor = "left", xshift = 5,
+        font = list(size = 11, color = "#0f766e")
+      ),
+      list(
+        x = mammo$median_score, y = 0.95, xref = "x2", yref = "paper",
+        text = paste0("Median ", sprintf("%.1f%%", mammo$median_score)),
+        showarrow = FALSE, xanchor = "left", xshift = 5,
+        font = list(size = 11, color = "#be185d")
+      )
+    )
+  ) |>
+  config(displaylogo = FALSE, displayModeBar = TRUE, scrollZoom = TRUE, responsive = TRUE)
 ```
 
 ## What Can We Learn?
@@ -137,3 +205,5 @@ Choose a page to explore the measures and hospitals:
 ## Data Source
 
 This project uses the [CMS Outpatient Imaging Efficiency – Hospital dataset](https://data.cms.gov/provider-data/dataset/wkfw-kthe), reporting period July 2024–June 2025.
+
+:::

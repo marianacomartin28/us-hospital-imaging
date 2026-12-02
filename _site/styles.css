@@ -64,8 +64,8 @@ a:focus-visible,
 }
 
 main.content {
-  max-width: 1160px;
-  padding: clamp(1.25rem, 3vw, 2.5rem) 1rem 4rem;
+  max-width: 1200px;
+  padding: clamp(0.85rem, 2vw, 1.75rem) 1rem 4rem;
 }
 
 #title-block-header .title,
@@ -202,6 +202,80 @@ a:hover {
   color: rgb(255 255 255 / 91%);
   font-size: 0.95rem;
   line-height: 1.4;
+}
+
+.home-dashboard {
+  margin-top: -1rem;
+}
+
+.home-dashboard h1 {
+  font-size: clamp(1.8rem, 2.5vw, 2.35rem);
+  line-height: 1.15;
+  margin: 0.1rem 0 0.35rem;
+}
+
+.home-dashboard > section > p {
+  margin-bottom: 0.65rem;
+}
+
+.home-dashboard h2 {
+  font-size: 1.2rem;
+  margin: 0.4rem 0 0.25rem;
+}
+
+.home-dashboard .imaging-stats {
+  gap: 0.75rem;
+  margin: 0.25rem 0 0.45rem;
+}
+
+.home-dashboard .imaging-stat {
+  min-height: 74px;
+  padding: 0.55rem 0.8rem;
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-content: center;
+  column-gap: 0.55rem;
+}
+
+.home-dashboard .stat-icon {
+  grid-row: 1 / span 2;
+  align-self: center;
+  font-size: 1.2rem;
+  margin: 0;
+}
+
+.home-dashboard .imaging-stat strong {
+  font-size: clamp(1.45rem, 2vw, 1.8rem);
+  margin: 0;
+}
+
+.home-dashboard .imaging-stat span:last-child {
+  font-size: 0.8rem;
+  line-height: 1.2;
+}
+
+.home-dashboard .cell-output-display .plotly {
+  margin: 0 0 1rem;
+}
+
+.home-dashboard .modebar-container {
+  top: 4px !important;
+  right: 8px !important;
+}
+
+.home-dashboard .modebar {
+  background: rgb(255 255 255 / 94%) !important;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  box-shadow: 0 2px 8px rgb(30 41 59 / 10%);
+  padding: 2px;
+}
+
+@media (max-width: 700px) {
+  .home-dashboard .imaging-stat {
+    min-height: 74px;
+  }
 }
 
 .nav-cards {
